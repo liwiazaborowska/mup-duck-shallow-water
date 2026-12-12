@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: install jupyter
-        run: pip install nbformat ipykernel nbclient
+        run: pip install numpy matplotlib PyMPDATA nbformat ipykernel nbclient
       - uses: actions/checkout@v7
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
