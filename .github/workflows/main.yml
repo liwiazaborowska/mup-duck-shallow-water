@@ -1,0 +1,16 @@
+name: raport
+on: push
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - name: install jupyter
+        run: pip install nbformat ipykernel nbclient
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          tinytex: true
+      - run: quarto render duck_shallow_water.ipynb --execute --to pdf
+      - uses: actions/upload-artifact@v7
+        with:
+          path: duck_shallow_water.pdf
+          archive: false
